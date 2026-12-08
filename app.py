@@ -528,15 +528,18 @@ def finish_pending_request(chat_id):
             "Start Ollama and try again."
         )
 
-    # except Exception:
+    except ServerError:
+        logging.exception("Unexpected high demand use of model.")
+        answer = ("This model is currently experiencing high demand. Please try again after Sometime.")
+    except Exception:
 
-    #     logging.exception(
-    #         "Unexpected error while running CollegeBot."
-    #     )
+        logging.exception(
+            "Unexpected error while running CollegeBot."
+        )
 
-    #     answer = (
-    #         "Something went wrong. Please try again."
-    #     )
+        answer = (
+            "Something went wrong. Please try again."
+        )
 
     # Save the answer in its original conversation
     chat["messages"].append({
