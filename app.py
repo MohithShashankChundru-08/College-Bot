@@ -1,3 +1,4 @@
+
 import streamlit as st
 import chat_bot as cb
 from sentence_transformers import SentenceTransformer
@@ -353,6 +354,182 @@ div[data-testid="stChatInput"] button:hover {
 
 
 # --------------------------------------------------
+# LANDING PAGE NAVIGATION
+# --------------------------------------------------
+
+if "app_page" not in st.session_state:
+    st.session_state.app_page = "landing"
+
+
+# --------------------------------------------------
+# LANDING PAGE
+# --------------------------------------------------
+
+if st.session_state.app_page == "landing":
+
+    # Center the landing page content
+    left, center, right = st.columns([1, 5, 1])
+
+    with center:
+
+        st.write("")
+
+        # Product introduction
+        st.markdown("""
+        <div style="margin-bottom: 12px;">
+            <span style="
+                background: #E8EEE8;
+                color: #52765B;
+                padding: 7px 13px;
+                border-radius: 20px;
+                font-size: 13px;
+                font-weight: 600;
+            ">
+                AI-POWERED UNIVERSITY ASSISTANT
+            </span>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.title("CollegeBot")
+
+        st.markdown("""
+        <div style="
+            font-size: 32px;
+            font-weight: 700;
+            color: #292D34;
+            line-height: 1.3;
+            margin-bottom: 15px;
+        ">
+            Your University Data,<br>
+            One Conversation Away.
+        </div>
+
+        <div style="
+            color: #626770;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 750px;
+        ">
+            CollegeBot is an AI-powered university data assistant
+            designed to help users access and explore university
+            information through natural language.
+
+            Ask questions about students, branches, faculty,
+            fees, placements and university statistics.
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.divider()
+
+        # Login section
+        st.markdown("""
+        <div style="
+            background-color: #F3F3F0;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #E5E7E2;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        ">
+            <div style="
+                font-size: 23px;
+                font-weight: 650;
+                color: #292D34;
+                margin-bottom: 6px;
+            ">
+                Ready to explore?
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.markdown("""
+        <style>
+        div.stButton > button[kind="primary"],
+        div.stButton > button[kind="primary"] p {
+            color: #FFFFFF !important;
+        }
+        </style>
+        """, unsafe_allow_html=True)
+
+        if st.button(
+            "Login to CollegeBot  →",
+            type="primary",
+            use_container_width=True,
+            key="landing_login"
+        ):
+            st.session_state.app_page = "chat"
+            st.rerun()
+
+        st.divider()
+
+        # Capabilities
+        st.subheader("What can you do with CollegeBot?")
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.markdown("### :mag: Information Retrieval")
+            st.write(
+                "Find specific information from university "
+                "records, including student details, faculty "
+                "information and branch details."
+            )
+
+        with col2:
+            st.markdown("### :bar_chart: Data Analytics")
+            st.write(
+                "Ask analytical questions involving counts, "
+                "totals, averages, maximums and minimums."
+            )
+
+        col3, col4 = st.columns(2)
+
+        with col3:
+            st.markdown("### :books: University Information")
+            st.write(
+                "Explore fee structures, departments, "
+                "administration and academic information."
+            )
+
+        with col4:
+            st.markdown("### :speech_balloon: Natural Language")
+            st.write(
+                "Interact with university data using "
+                "ordinary questions instead of database queries."
+            )
+
+        st.divider()
+
+        # Data coverage
+        st.subheader("Explore university data")
+
+        data1, data2, data3 = st.columns(3)
+
+        with data1:
+            st.markdown("**Students & Branches**")
+            st.caption("Academic records and branch statistics")
+
+        with data2:
+            st.markdown("**Faculty & Administration**")
+            st.caption("Employee and department information")
+
+        with data3:
+            st.markdown("**Fees & Placements**")
+            st.caption("Financial and placement statistics")
+
+        
+        st.caption(
+            "CollegeBot Demonstration | "
+            "This application uses synthetic university data. "
+            "It does not represent official university records."
+        )
+
+    # Prevent chatbot interface from loading on landing page
+    st.stop()
+
+
+
+# --------------------------------------------------
 # 4. Initialize chat session state
 # --------------------------------------------------
 
@@ -528,9 +705,6 @@ def finish_pending_request(chat_id):
             "Start Ollama and try again."
         )
 
-    except ServerError:
-        logging.exception("Unexpected high demand use of model.")
-        answer = ("This model is currently experiencing high demand. Please try again after Sometime.")
     except Exception:
 
         logging.exception(
@@ -653,10 +827,6 @@ with st.sidebar:
     st.divider()
 
     # Example questions
-    st.write("NOTE:")
-    st.write("This System will answer based on the excel i gave it.The data used was a fake data, you can find that in my Github.")
-    st.write("Models used:")
-    st.write("gemini-3.5-flash-lite and gemini-3.5-flash.")
     st.subheader("Example questions")
 
     st.write("• Who is the HOD of CSE?")
@@ -666,7 +836,6 @@ with st.sidebar:
     st.write("• What is the fee structure of AI?")
 
     st.write("•  Tell me about the Data Science branch")
-
 
 
 # --------------------------------------------------
@@ -808,3 +977,4 @@ if user_question is not None:
 
                 # Refresh the interface
                 st.rerun()
+
