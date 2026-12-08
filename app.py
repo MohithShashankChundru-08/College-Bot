@@ -654,7 +654,7 @@ with st.sidebar:
 
     # Example questions
     st.write("NOTE:")
-    st.write("This System will answer based on the excel i gave it.The data used was a fake data, you can find that in the Github.")
+    st.write("This System will answer based on the excel i gave it.The data used was a fake data, you can find that in my Github.")
     st.write("Models used:")
     st.write("gemini-3.5-flash-lite and gemini-3.5-flash.")
     st.subheader("Example questions")
