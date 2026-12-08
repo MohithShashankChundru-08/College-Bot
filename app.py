@@ -653,6 +653,10 @@ with st.sidebar:
     st.divider()
 
     # Example questions
+    st.write("NOTE:")
+    st.write("This System will answer based on the excel i gave it.The data used was a fake data, you can find that in the Github.")
+    st.write("Models used:")
+    st.write("gemini-3.5-flash-lite and gemini-3.5-flash.")
     st.subheader("Example questions")
 
     st.write("• Who is the HOD of CSE?")
@@ -662,6 +666,7 @@ with st.sidebar:
     st.write("• What is the fee structure of AI?")
 
     st.write("•  Tell me about the Data Science branch")
+
 
 
 # --------------------------------------------------
