@@ -6,4 +6,3 @@ sentence-transformers==5.6.1
 beautifulsoup4==4.15.0
 google-genai==3.7.0
 python-dotenv==1.2.2
-Python 3.12.10
