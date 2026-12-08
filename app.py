@@ -528,15 +528,15 @@ def finish_pending_request(chat_id):
             "Start Ollama and try again."
         )
 
-    except Exception:
+    # except Exception:
 
-        logging.exception(
-            "Unexpected error while running CollegeBot."
-        )
+    #     logging.exception(
+    #         "Unexpected error while running CollegeBot."
+    #     )
 
-        answer = (
-            "Something went wrong. Please try again."
-        )
+    #     answer = (
+    #         "Something went wrong. Please try again."
+    #     )
 
     # Save the answer in its original conversation
     chat["messages"].append({
